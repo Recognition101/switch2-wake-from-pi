@@ -236,7 +236,7 @@ async def fire_replay_burst(payload: "Payload") -> None:
         print("[replay][INFO] advertising for %d ms: %s" %
             (BURST_MS, payload_json(payload))
         )
-        await asyncio.sleep_ms(BURST_MS)  # ty: ignore[unresolved-attribute]
+        await asyncio.sleep_ms(BURST_MS)  # ty: ignore[missing-attribute]
         _ble.gap_advertise(None)  # ty: ignore[invalid-argument-type]
         print("[replay][INFO] advertising done")
     finally:
@@ -250,16 +250,16 @@ async def feed_watchdog(wdt: "machine.WDT", wlan: "network.WLAN") -> None:
         wdt (WDT): the started hardware watchdog
         wlan (WLAN): the Wi-Fi interface to monitor
     """
-    last_connected = time.ticks_ms()  # ty: ignore[unresolved-attribute]
+    last_connected = time.ticks_ms()  # ty: ignore[missing-attribute]
     while True:
-        now = time.ticks_ms()  # ty: ignore[unresolved-attribute]
+        now = time.ticks_ms()  # ty: ignore[missing-attribute]
         last_connected = now if wlan.isconnected() else last_connected
-        if time.ticks_diff(now, last_connected) > WIFI_LOST_TIMEOUT_MS:  # ty: ignore[unresolved-attribute]
+        if time.ticks_diff(now, last_connected) > WIFI_LOST_TIMEOUT_MS:  # ty: ignore[missing-attribute]
             print("[main][ERROR] Wi-Fi disconnected, rebooting")
             return
 
         wdt.feed()
-        await asyncio.sleep_ms(WDT_FEED_FREQUENCY_MS)  # ty: ignore[unresolved-attribute]
+        await asyncio.sleep_ms(WDT_FEED_FREQUENCY_MS)  # ty: ignore[missing-attribute]
 
 
 def _http_response(
@@ -355,12 +355,12 @@ async def main() -> None:
     wlan.active(True)
     wlan.connect(WIFI_SSID, WIFI_PASSWORD)
     print("[main][INFO] Wi-Fi connecting to SSID '%s'..." % WIFI_SSID)
-    start = time.ticks_ms()  # ty: ignore[unresolved-attribute]
+    start = time.ticks_ms()  # ty: ignore[missing-attribute]
     while not wlan.isconnected():
-        if time.ticks_diff(time.ticks_ms(), start) > 30_000:  # ty: ignore[unresolved-attribute]
+        if time.ticks_diff(time.ticks_ms(), start) > 30_000:  # ty: ignore[missing-attribute]
             raise RuntimeError("Wi-Fi connect timed out")
         wdt.feed()
-        time.sleep_ms(200)  # ty: ignore[unresolved-attribute]
+        time.sleep_ms(200)  # ty: ignore[missing-attribute]
     print("[main][INFO] Wi-Fi connected, IP:", wlan.ifconfig()[0])
 
     load_payload()
